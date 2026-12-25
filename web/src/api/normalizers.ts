@@ -99,7 +99,6 @@ export function buildDefaultPreferences(): Record<UserId, UserPreferences> {
       title: "",
       defaultCountry: USER_DEFAULT_COUNTRIES.Cris,
       defaultCity: USER_DEFAULT_CITIES.Cris,
-      shareLiveLocation: true,
       hasSeenWelcome: false,
       dailyCaffeineLimitMg: 400,
       sleepThresholdMg: 50,
@@ -113,7 +112,6 @@ export function buildDefaultPreferences(): Record<UserId, UserPreferences> {
       title: "",
       defaultCountry: USER_DEFAULT_COUNTRIES.Bea,
       defaultCity: USER_DEFAULT_CITIES.Bea,
-      shareLiveLocation: true,
       hasSeenWelcome: false,
       dailyCaffeineLimitMg: 400,
       sleepThresholdMg: 50,
@@ -127,7 +125,6 @@ export function buildDefaultPreferences(): Record<UserId, UserPreferences> {
       title: "",
       defaultCountry: USER_DEFAULT_COUNTRIES.Fer,
       defaultCity: USER_DEFAULT_CITIES.Fer,
-      shareLiveLocation: true,
       hasSeenWelcome: false,
       dailyCaffeineLimitMg: 400,
       sleepThresholdMg: 50,
@@ -172,10 +169,6 @@ export function resolveAllUserPreferences(
         typeof m["default_city"] === "string" && m["default_city"]
           ? m["default_city"]
           : cur.defaultCity,
-      shareLiveLocation:
-        typeof m["share_live_location"] === "boolean"
-          ? m["share_live_location"]
-          : cur.shareLiveLocation,
     };
   }
 
@@ -213,10 +206,6 @@ export function resolveAllUserPreferences(
         typeof row["default_city"] === "string" && row["default_city"]
           ? row["default_city"]
           : cur.defaultCity,
-      shareLiveLocation:
-        typeof row["share_live_location"] === "boolean"
-          ? row["share_live_location"]
-          : cur.shareLiveLocation,
       hasSeenWelcome: Boolean(meta["has_seen_ui_2_0"] ?? cur.hasSeenWelcome),
       dailyCaffeineLimitMg: sanitizeNumberInRange(
         meta["daily_caffeine_limit_mg"],

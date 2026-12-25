@@ -135,7 +135,6 @@ export interface UserPreferences {
   readonly title: string; // "" means automatic/random
   readonly defaultCountry: string;
   readonly defaultCity: string;
-  readonly shareLiveLocation: boolean;
   readonly hasSeenWelcome: boolean;
   readonly dailyCaffeineLimitMg: number;
   readonly sleepThresholdMg: number;

@@ -137,6 +137,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
   // Maps optimistic local IDs -> confirmed remote DB IDs so Undo works even after async insert completes
   const remoteIdMapRef = useRef<Map<string, string>>(new Map());
+  // Tracks local IDs cancelled by Undo while their remote insert is still in flight
+  const cancelledLocalIdsRef = useRef<Set<string>>(new Set());
   const toastTimerRef = useRef<number | null>(null);
 
   const dismissToast = useCallback(() => {
@@ -378,22 +380,72 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         { localClickId, localTxId }
       );
 
+      let remoteClickId: string | null = null;
       try {
-        const [remoteClickId, remoteTxId] = await Promise.all([
-          persistClick(selectedUser, drinkId, countryCode, cityName, customCreatedAtMs),
-          persistTransaction(
-            selectedUser,
-            10,
-            "drink_log",
-            optimisticTx.metadata as Record<string, unknown>
-          ),
-        ]);
-        if (remoteClickId) remoteIdMapRef.current.set(localClickId, remoteClickId);
-        if (remoteTxId) remoteIdMapRef.current.set(localTxId, remoteTxId);
+        // 1. Persist click first to get its authoritative Supabase UUID
+        remoteClickId = await persistClick(
+          selectedUser,
+          drinkId,
+          countryCode,
+          cityName,
+          customCreatedAtMs
+        );
+
+        // If user clicked Undo while persistClick was in flight, delete immediately & abort
+        if (cancelledLocalIdsRef.current.has(localClickId)) {
+          cancelledLocalIdsRef.current.delete(localClickId);
+          cancelledLocalIdsRef.current.delete(localTxId);
+          if (remoteClickId) {
+            void deletePersistedDrinkLog(remoteClickId, null);
+          }
+          return false;
+        }
+
+        if (remoteClickId) {
+          remoteIdMapRef.current.set(localClickId, remoteClickId);
+          setClicks((prev) =>
+            prev.map((c) => (c.id === localClickId ? { ...c, id: remoteClickId as string } : c))
+          );
+        }
+
+        // 2. Persist coin transaction linked 1-to-1 via metadata.click_id + exact timestamp
+        const txMetadata: Record<string, unknown> = {
+          ...(optimisticTx.metadata as Record<string, unknown>),
+          ...(remoteClickId ? { click_id: remoteClickId } : {}),
+        };
+        const remoteTxId = await persistTransaction(
+          selectedUser,
+          10,
+          "drink_log",
+          txMetadata,
+          customCreatedAtMs
+        );
+
+        // If user clicked Undo while persistTransaction was in flight, delete both remote rows
+        if (cancelledLocalIdsRef.current.has(localTxId)) {
+          cancelledLocalIdsRef.current.delete(localClickId);
+          cancelledLocalIdsRef.current.delete(localTxId);
+          void deletePersistedDrinkLog(remoteClickId, remoteTxId);
+          return false;
+        }
+
+        if (remoteTxId) {
+          remoteIdMapRef.current.set(localTxId, remoteTxId);
+          setTransactions((prev) =>
+            prev.map((t) =>
+              t.id === localTxId ? { ...t, id: remoteTxId, metadata: txMetadata } : t
+            )
+          );
+        }
         return true;
       } catch (err) {
-        setClicks(clicks);
-        setTransactions(transactions);
+        if (remoteClickId) {
+          void deletePersistedDrinkLog(remoteClickId, null);
+        }
+        setClicks((prev) =>
+          prev.filter((c) => c.id !== localClickId && c.id !== remoteClickId)
+        );
+        setTransactions((prev) => prev.filter((t) => t.id !== localTxId));
         showToast(
           "error",
           `Could not save drink: ${err instanceof Error ? err.message : "Network error"}`
@@ -407,7 +459,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const toggleReaction = useCallback(
     async (clickId: string, emoji: ReactionEmoji): Promise<void> => {
       if (!selectedUser) return;
-      const existingList = reactionsByClick.get(clickId) ?? [];
+      const targetClickId = remoteIdMapRef.current.get(clickId) ?? clickId;
+      const existingList = reactionsByClick.get(targetClickId) ?? reactionsByClick.get(clickId) ?? [];
       const alreadyReacted = existingList.some((r) => r.emoji === emoji && r.reactedByMe);
       const nextActive = !alreadyReacted;
 
@@ -418,7 +471,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         userName: selectedUser,
         amount: 0,
         transactionType: "reaction",
-        metadata: { click_id: clickId, emoji, active: nextActive },
+        metadata: { click_id: targetClickId, emoji, active: nextActive },
       };
 
       const nextTxs = [...transactions, tx];
@@ -427,7 +480,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
       try {
         await persistTransaction(selectedUser, 0, "reaction", {
-          click_id: clickId,
+          click_id: targetClickId,
           emoji,
           active: nextActive,
         });
@@ -441,10 +494,19 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const undoDrinkLog = useCallback(
     async (payload: UndoDrinkPayload): Promise<void> => {
       dismissToast();
+      cancelledLocalIdsRef.current.add(payload.localClickId);
+      cancelledLocalIdsRef.current.add(payload.localTxId);
+      const remoteClickId = remoteIdMapRef.current.get(payload.localClickId) ?? null;
+      const remoteTxId = remoteIdMapRef.current.get(payload.localTxId) ?? null;
+
       setClicks((prev) => {
-        const next = prev.filter((c) => c.id !== payload.localClickId);
+        const next = prev.filter(
+          (c) => c.id !== payload.localClickId && c.id !== remoteClickId
+        );
         setTransactions((prevTx) => {
-          const nextTx = prevTx.filter((t) => t.id !== payload.localTxId);
+          const nextTx = prevTx.filter(
+            (t) => t.id !== payload.localTxId && t.id !== remoteTxId
+          );
           syncDemoMirror(next, nextTx, preferences);
           return nextTx;
         });
@@ -453,8 +515,6 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       setNowTickMs(Date.now());
       showToast("info", "Last drink log undone.");
 
-      const remoteClickId = remoteIdMapRef.current.get(payload.localClickId) ?? null;
-      const remoteTxId = remoteIdMapRef.current.get(payload.localTxId) ?? null;
       try {
         await deletePersistedDrinkLog(remoteClickId, remoteTxId);
       } catch {

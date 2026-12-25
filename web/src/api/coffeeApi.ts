@@ -73,7 +73,8 @@ export async function fetchAllAppData(): Promise<LoadedAppData> {
     if (normalized) transactions.push(normalized);
   }
 
-  // Attach optional barista notes, café details, and star ratings from matching drink_log transactions
+  // Attach optional barista notes, café details, star ratings, and brew strength
+  // Exact 1-to-1 match by metadata.click_id first; 15s timestamp fallback for legacy rows
   const richTxs = transactions.filter(
     (t) =>
       t.transactionType === "drink_log" &&
@@ -82,15 +83,26 @@ export async function fetchAllAppData(): Promise<LoadedAppData> {
         typeof t.metadata["rating"] === "number" ||
         typeof t.metadata["caffeine_mg"] === "number")
   );
+  const richByClickId = new Map<string, CoinTransaction>();
+  for (const t of richTxs) {
+    const cid = t.metadata["click_id"];
+    if (typeof cid === "string" && cid) {
+      richByClickId.set(cid, t);
+    }
+  }
+
   const enrichedClicks: ClickRecord[] =
     richTxs.length === 0
       ? clicks
       : clicks.map((c) => {
-          const match = richTxs.find(
-            (t) =>
-              t.userName === c.userName &&
-              Math.abs(t.createdAtMs - c.createdAtMs) <= 15_000
-          );
+          const match =
+            richByClickId.get(c.id) ??
+            richTxs.find(
+              (t) =>
+                !t.metadata["click_id"] &&
+                t.userName === c.userName &&
+                Math.abs(t.createdAtMs - c.createdAtMs) <= 15_000
+            );
           if (!match) return c;
           const m = match.metadata;
           const note =
@@ -194,10 +206,14 @@ export async function persistTransaction(
   userName: UserId,
   amount: number,
   transactionType: string,
-  metadata: Record<string, unknown>
+  metadata: Record<string, unknown>,
+  customCreatedAtMs?: number
 ): Promise<string | null> {
   const client = getSupabaseClient();
   if (!client) return null;
+
+  const createdAtIso =
+    customCreatedAtMs !== undefined ? new Date(customCreatedAtMs).toISOString() : undefined;
 
   const { data, error } = await client
     .from("coin_transactions")
@@ -206,6 +222,7 @@ export async function persistTransaction(
       amount,
       transaction_type: transactionType,
       metadata,
+      ...(createdAtIso ? { created_at: createdAtIso } : {}),
     })
     .select("id")
     .single();
@@ -249,9 +266,6 @@ export async function persistUserPreferences(
   if (updates.title !== undefined) payload["title"] = updates.title;
   if (updates.defaultCountry !== undefined) payload["default_country"] = updates.defaultCountry;
   if (updates.defaultCity !== undefined) payload["default_city"] = updates.defaultCity;
-  if (updates.shareLiveLocation !== undefined) {
-    payload["share_live_location"] = updates.shareLiveLocation;
-  }
 
   const { data: existing } = await client
     .from("user_preferences")

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Activity, MapPin, Palette, Save, Settings, Shield, User } from "lucide-react";
+import { Activity, MapPin, Palette, Save, Settings, User } from "lucide-react";
 import { LocationPicker } from "../components/LocationPicker";
 import { getEarnedTitles } from "../domain/gamification";
 import { getCountryInfo } from "../domain/world";
@@ -30,7 +30,6 @@ export function SettingsPage() {
   const [ambientIntensity, setAmbientIntensity] = useState<AmbientIntensity>(pref.ambientIntensity);
   const [defaultCountry, setDefaultCountry] = useState(pref.defaultCountry);
   const [defaultCity, setDefaultCity] = useState(pref.defaultCity);
-  const [shareLiveLocation, setShareLiveLocation] = useState(pref.shareLiveLocation);
   const [dailyCaffeineLimitMg, setDailyCaffeineLimitMg] = useState(pref.dailyCaffeineLimitMg);
   const [sleepThresholdMg, setSleepThresholdMg] = useState(pref.sleepThresholdMg);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -43,7 +42,6 @@ export function SettingsPage() {
     setAmbientIntensity(pref.ambientIntensity);
     setDefaultCountry(pref.defaultCountry);
     setDefaultCity(pref.defaultCity);
-    setShareLiveLocation(pref.shareLiveLocation);
     setDailyCaffeineLimitMg(pref.dailyCaffeineLimitMg);
     setSleepThresholdMg(pref.sleepThresholdMg);
   }, [pref]);
@@ -64,7 +62,6 @@ export function SettingsPage() {
       ambientIntensity,
       defaultCountry,
       defaultCity: defaultCity.trim() || countryInfo.capital || "Madrid",
-      shareLiveLocation,
       dailyCaffeineLimitMg,
       sleepThresholdMg,
     });
@@ -80,7 +77,7 @@ export function SettingsPage() {
           Profile & Preferences
         </h1>
         <p className="text-sm mt-1" style={{ color: "var(--text-muted)" }}>
-          Tune your identity, caffeine thresholds, home base, privacy, and theme aesthetic.
+          Tune your identity, caffeine thresholds, home base, and theme aesthetic.
         </p>
       </div>
 
@@ -259,11 +256,11 @@ export function SettingsPage() {
         </div>
       </section>
 
-      {/* Home Base & Privacy */}
+      {/* Home Base */}
       <section className="surface-card p-5 sm:p-6 space-y-4">
         <h2 className="text-base font-bold flex items-center gap-2">
           <MapPin className="w-4 h-4" style={{ color: "var(--accent)" }} />
-          Home Base &amp; Privacy
+          Home Base
         </h2>
         <LocationPicker
           countryCode={defaultCountry}
@@ -274,19 +271,6 @@ export function SettingsPage() {
             setDefaultCity(nextCity);
           }}
         />
-
-        <label className="flex items-center gap-3 pt-2 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={shareLiveLocation}
-            onChange={(e) => setShareLiveLocation(e.target.checked)}
-            className="w-4 h-4 accent-current cursor-pointer"
-          />
-          <span className="text-sm font-semibold flex items-center gap-1.5">
-            <Shield className="w-4 h-4" style={{ color: "var(--accent)" }} />
-            Show my city & country in the live crew activity feed
-          </span>
-        </label>
       </section>
 
       <div className="flex items-center gap-4">

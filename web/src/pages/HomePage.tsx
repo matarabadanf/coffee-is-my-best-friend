@@ -555,7 +555,7 @@ export function HomePage() {
             {recentFeed.map((item) => {
               const drink = getDrinkDescriptor(item.drinkId);
               const uPref = preferences[item.userName];
-              const showLoc = uPref.shareLiveLocation && (item.countryCode || item.cityName);
+              const showLoc = Boolean(item.countryCode || item.cityName);
               const cInfo = item.countryCode ? getCountryInfo(item.countryCode) : null;
               const relTime = formatRelativeTime(item.createdAtMs, nowMs);
               const exactTime = new Date(item.createdAtMs).toLocaleString("en-GB");
