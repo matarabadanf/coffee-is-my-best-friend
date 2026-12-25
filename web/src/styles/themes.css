@@ -1,0 +1,365 @@
+/* ==========================================================================
+   Coffee is My Best Friend — Theme & Morphism Token Engine
+   8 Handcrafted Palettes × 3 Morphism Styles (Modern Flat, Glass, Neumorphism)
+   ========================================================================== */
+
+:root,
+[data-theme="Latte (Light)"] {
+  --bg-gradient: linear-gradient(145deg, #fbf6ea 0%, #f1e8d6 55%, #e8dec9 100%);
+  --bg-solid: #f9f3e3;
+  --orb-1: rgba(194, 65, 12, 0.14);
+  --orb-2: rgba(217, 119, 6, 0.12);
+  --surface: #fffdf8;
+  --surface-elevated: #ffffff;
+  --sidebar-bg: #efe6d5;
+  --text-primary: #2c1a11;
+  --text-muted: rgba(44, 26, 17, 0.66);
+  --border-color: rgba(74, 59, 50, 0.14);
+  --accent: #c2410c;
+  --accent-soft: rgba(194, 65, 12, 0.11);
+  --button-bg: #4a3b32;
+  --button-hover: #33251d;
+  --button-text: #ffffff;
+  --input-bg: #ffffff;
+  --glass-bg: rgba(255, 253, 248, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 12px 36px rgba(74, 59, 50, 0.1);
+  --neu-bg: #f2ece0;
+  --neu-dark: #d7cebe;
+  --neu-light: #ffffff;
+}
+
+[data-theme="Espresso (Dark)"] {
+  --bg-gradient: linear-gradient(145deg, #100a06 0%, #1d120b 52%, #130b07 100%);
+  --bg-solid: #140c07;
+  --orb-1: rgba(255, 168, 125, 0.14);
+  --orb-2: rgba(180, 83, 9, 0.16);
+  --surface: #21150e;
+  --surface-elevated: #2b1b12;
+  --sidebar-bg: #170e09;
+  --text-primary: #f6ead6;
+  --text-muted: rgba(246, 234, 214, 0.68);
+  --border-color: rgba(246, 234, 214, 0.14);
+  --accent: #ffa87d;
+  --accent-soft: rgba(255, 168, 125, 0.15);
+  --button-bg: #6b4733;
+  --button-hover: #835840;
+  --button-text: #ffffff;
+  --input-bg: #2a1a12;
+  --glass-bg: rgba(34, 21, 14, 0.65);
+  --glass-border: rgba(255, 210, 180, 0.18);
+  --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  --neu-bg: #1b1009;
+  --neu-dark: #0a0603;
+  --neu-light: #2d1b10;
+}
+
+[data-theme="Matcha (Green)"] {
+  --bg-gradient: linear-gradient(145deg, #f8fcf7 0%, #edf6eb 55%, #dcebd8 100%);
+  --bg-solid: #f2f8f0;
+  --orb-1: rgba(53, 104, 48, 0.14);
+  --orb-2: rgba(101, 163, 13, 0.13);
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --sidebar-bg: #e2efe0;
+  --text-primary: #1f371c;
+  --text-muted: rgba(31, 55, 28, 0.66);
+  --border-color: rgba(46, 74, 43, 0.15);
+  --accent: #356830;
+  --accent-soft: rgba(53, 104, 48, 0.13);
+  --button-bg: #356830;
+  --button-hover: #274f23;
+  --button-text: #ffffff;
+  --input-bg: #f6faf4;
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --glass-shadow: 0 12px 34px rgba(46, 74, 43, 0.12);
+  --neu-bg: #ebf4e9;
+  --neu-dark: #cadbc7;
+  --neu-light: #ffffff;
+}
+
+[data-theme="Caramel Macchiato (Amber)"] {
+  --bg-gradient: linear-gradient(145deg, #fef9ef 0%, #f7ebd6 55%, #f0ddc0 100%);
+  --bg-solid: #fdf8ee;
+  --orb-1: rgba(217, 119, 6, 0.16);
+  --orb-2: rgba(245, 158, 11, 0.14);
+  --surface: #fffcf6;
+  --surface-elevated: #ffffff;
+  --sidebar-bg: #f4e6ce;
+  --text-primary: #3d240b;
+  --text-muted: rgba(61, 36, 11, 0.66);
+  --border-color: rgba(180, 83, 9, 0.18);
+  --accent: #b45309;
+  --accent-soft: rgba(217, 119, 6, 0.14);
+  --button-bg: #b45309;
+  --button-hover: #92400e;
+  --button-text: #ffffff;
+  --input-bg: #ffffff;
+  --glass-bg: rgba(255, 252, 246, 0.64);
+  --glass-border: rgba(255, 255, 255, 0.86);
+  --glass-shadow: 0 12px 34px rgba(180, 83, 9, 0.12);
+  --neu-bg: #f6ebd7;
+  --neu-dark: #dacbb4;
+  --neu-light: #ffffff;
+}
+
+[data-theme="Strawberry Frappé (Pink)"] {
+  --bg-gradient: linear-gradient(145deg, #fff5f7 0%, #fde6ec 55%, #f9d5e0 100%);
+  --bg-solid: #fff2f5;
+  --orb-1: rgba(219, 39, 119, 0.14);
+  --orb-2: rgba(244, 114, 182, 0.15);
+  --surface: #fffbfc;
+  --surface-elevated: #ffffff;
+  --sidebar-bg: #fbe0e8;
+  --text-primary: #4a1525;
+  --text-muted: rgba(74, 21, 37, 0.66);
+  --border-color: rgba(219, 39, 119, 0.17);
+  --accent: #be185d;
+  --accent-soft: rgba(219, 39, 119, 0.12);
+  --button-bg: #be185d;
+  --button-hover: #9d174d;
+  --button-text: #ffffff;
+  --input-bg: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --glass-shadow: 0 12px 34px rgba(219, 39, 119, 0.12);
+  --neu-bg: #f9e2e9;
+  --neu-dark: #dec1cb;
+  --neu-light: #ffffff;
+}
+
+[data-theme="Taro Boba (Purple)"] {
+  --bg-gradient: linear-gradient(145deg, #fbf7ff 0%, #f1e7fb 55%, #e6d6f7 100%);
+  --bg-solid: #faf5ff;
+  --orb-1: rgba(147, 51, 234, 0.14);
+  --orb-2: rgba(168, 85, 247, 0.14);
+  --surface: #fdfbff;
+  --surface-elevated: #ffffff;
+  --sidebar-bg: #eee3fa;
+  --text-primary: #2e114a;
+  --text-muted: rgba(46, 17, 74, 0.66);
+  --border-color: rgba(147, 51, 234, 0.17);
+  --accent: #7e22ce;
+  --accent-soft: rgba(147, 51, 234, 0.12);
+  --button-bg: #7e22ce;
+  --button-hover: #6b21a8;
+  --button-text: #ffffff;
+  --input-bg: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --glass-shadow: 0 12px 34px rgba(147, 51, 234, 0.12);
+  --neu-bg: #ede2f7;
+  --neu-dark: #cec1dc;
+  --neu-light: #ffffff;
+}
+
+[data-theme="Midnight Cyber Brew (Dark Neon)"] {
+  --bg-gradient: linear-gradient(145deg, #070a12 0%, #0f172a 55%, #090e1a 100%);
+  --bg-solid: #0b1120;
+  --orb-1: rgba(6, 182, 212, 0.2);
+  --orb-2: rgba(99, 102, 241, 0.18);
+  --surface: #111a2e;
+  --surface-elevated: #17233d;
+  --sidebar-bg: #0a101f;
+  --text-primary: #e6eef8;
+  --text-muted: rgba(226, 232, 240, 0.68);
+  --border-color: rgba(6, 182, 212, 0.28);
+  --accent: #22d3ee;
+  --accent-soft: rgba(6, 182, 212, 0.17);
+  --button-bg: #0891b2;
+  --button-hover: #06b6d4;
+  --button-text: #ffffff;
+  --input-bg: #131f38;
+  --glass-bg: rgba(15, 23, 42, 0.66);
+  --glass-border: rgba(34, 211, 238, 0.32);
+  --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.62);
+  --neu-bg: #0d1424;
+  --neu-dark: #04070d;
+  --neu-light: #17233f;
+}
+
+[data-theme="Velvet Mocha (Cocoa)"] {
+  --bg-gradient: linear-gradient(145deg, #140e0a 0%, #221710 55%, #18100b 100%);
+  --bg-solid: #18100b;
+  --orb-1: rgba(224, 159, 103, 0.16);
+  --orb-2: rgba(168, 101, 58, 0.16);
+  --surface: #251912;
+  --surface-elevated: #302118;
+  --sidebar-bg: #1a110c;
+  --text-primary: #f4eee9;
+  --text-muted: rgba(244, 238, 233, 0.68);
+  --border-color: rgba(224, 159, 103, 0.22);
+  --accent: #e09f67;
+  --accent-soft: rgba(224, 159, 103, 0.15);
+  --button-bg: #a8653a;
+  --button-hover: #bd7648;
+  --button-text: #ffffff;
+  --input-bg: #2e2017;
+  --glass-bg: rgba(38, 26, 18, 0.66);
+  --glass-border: rgba(224, 159, 103, 0.24);
+  --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.54);
+  --neu-bg: #1e140e;
+  --neu-dark: #0b0705;
+  --neu-light: #322218;
+}
+
+/* Ambient radial glow layer behind content */
+.ambient-canvas {
+  position: relative;
+  overflow-x: clip;
+}
+
+.ambient-canvas::before,
+.ambient-canvas::after {
+  content: "";
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(88px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-canvas::before {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: -80px;
+  background: var(--orb-1);
+  transition: opacity 250ms ease, transform 400ms ease;
+}
+
+.ambient-canvas::after {
+  width: 380px;
+  height: 380px;
+  bottom: -120px;
+  left: -80px;
+  background: var(--orb-2);
+  transition: opacity 250ms ease, transform 400ms ease;
+}
+
+[data-ambient="off"] .ambient-canvas::before,
+[data-ambient="off"] .ambient-canvas::after {
+  opacity: 0;
+}
+
+[data-ambient="vibrant"] .ambient-canvas::before,
+[data-ambient="vibrant"] .ambient-canvas::after {
+  transform: scale(1.35);
+  filter: blur(72px);
+}
+
+/* Vintage Ink Passport Stamp */
+.passport-stamp {
+  border-style: dashed;
+  border-width: 2px;
+  position: relative;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.passport-stamp:hover {
+  transform: translateY(-2px) rotate(-0.8deg);
+}
+
+/* ==========================================================================
+   Morphism Surface Classes
+   ========================================================================== */
+
+.surface-card {
+  border-radius: 1.4rem;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+[data-style="Modern Flat"] .surface-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border-color);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+}
+
+[data-style="Glassmorphism"] .surface-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+[data-style="Neumorphism"] .surface-card {
+  background: var(--neu-bg);
+  border: 1px solid transparent;
+  box-shadow: 8px 8px 18px var(--neu-dark), -8px -8px 18px var(--neu-light);
+}
+
+.floating-dock {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.btn-primary {
+  background: var(--button-bg);
+  color: var(--button-text);
+  border-radius: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--button-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@keyframes waveShift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-wave {
+  animation: waveShift 5s linear infinite;
+}
+
+@keyframes wrappedSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-wrapped-slide {
+  animation: wrappedSlideIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-card,
+  .btn-primary,
+  .animate-wave,
+  .animate-wrapped-slide {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

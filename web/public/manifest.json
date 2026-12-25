@@ -1,0 +1,17 @@
+{
+  "name": "Coffee is my best friend",
+  "short_name": "CoffeeBFF",
+  "description": "Real-time caffeine tracker, Coffee Wrapped, Crew Café Guide, world passport & themes for Cris, Bea, and Fer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F9F3E3",
+  "theme_color": "#4A3B32",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

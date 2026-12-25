@@ -211,3 +211,15 @@ __marimo__/
 
 # Scratch files
 scratch/
+
+# Agent skills
+.agents/
+
+# Web app (Vite + React)
+web/node_modules/
+web/dist/
+web/.env.local
+*.tsbuildinfo
+
+
+
